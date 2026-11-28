@@ -42,7 +42,7 @@ public class TradeworksBlocks {
 
     public static final List<BlockEntry<ShelfBlock>> SHELVES = Arrays.stream(WOOD_TYPES)
             .map(type -> REGISTRATE.block(type.name() + "_shelf", p -> new ShelfBlock(p, type.name()))
-                    .transform(TWBuilderTransformers.shelf(type.name(), () -> Blocks.OAK_PLANKS))
+                    .transform(TradeworksBuilderTransformers.shelf(type.name(), () -> Blocks.OAK_PLANKS))
                     .tag(BlockTags.MINEABLE_WITH_AXE)
                     .recipe((c, p) -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, c.get(), 2)
                             .pattern("AAA")
@@ -60,7 +60,7 @@ public class TradeworksBlocks {
 
     private static BlockEntry<ShelfBlock> createShelf(String prefix, BlockEntry<? extends Block> sb) {
         return REGISTRATE.block(prefix + "_shelf", p -> new ShelfBlock(p, prefix))
-                .transform(TWBuilderTransformers.shelf(prefix, sb, "shelf", "cutout"))
+                .transform(TradeworksBuilderTransformers.shelf(prefix, sb, "shelf", "cutout"))
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get())
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
@@ -71,7 +71,7 @@ public class TradeworksBlocks {
     public static final List<BlockEntry<MetalShelfBlock>> METAL_SHELVES = Arrays.stream(WOOD_TYPES)
             .map(type -> REGISTRATE.block(type.name() + "_metal_shelf", p -> new MetalShelfBlock(p, type.name()))
                     .properties(p -> p.noOcclusion().isSuffocating((blockState, blockGetter, blockPos) -> false).isViewBlocking((blockState, blockGetter, blockPos) -> false))
-                    .transform(TWBuilderTransformers.shelf(type.name(), () -> Blocks.OAK_PLANKS, "metal_shelf", "cutout"))
+                    .transform(TradeworksBuilderTransformers.shelf(type.name(), () -> Blocks.OAK_PLANKS, "metal_shelf", "cutout"))
                     .tag(BlockTags.MINEABLE_WITH_AXE)
                     .recipe((c, p) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get(), 2)
                             .pattern(" C ")
@@ -92,7 +92,7 @@ public class TradeworksBlocks {
 
     private static BlockEntry<MetalShelfBlock> createMetalShelf(String prefix, BlockEntry<? extends Block> sb) {
         return REGISTRATE.block(prefix + "_metal_shelf", p -> new MetalShelfBlock(p, prefix))
-                .transform(TWBuilderTransformers.shelf(prefix, sb, "metal_shelf", "cutout"))
+                .transform(TradeworksBuilderTransformers.shelf(prefix, sb, "metal_shelf", "cutout"))
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get())
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
@@ -102,7 +102,7 @@ public class TradeworksBlocks {
 
     public static final List<BlockEntry<SideShelfBlock>> SIDE_SHELVES = Arrays.stream(WOOD_TYPES)
             .map(type -> REGISTRATE.block(type.name() + "_side_shelf", p -> new SideShelfBlock(p, type.name()))
-                    .transform(TWBuilderTransformers.sideShelf(type.name(), () -> Blocks.OAK_PLANKS, "side_shelf", "cutout"))
+                    .transform(TradeworksBuilderTransformers.sideShelf(type.name(), () -> Blocks.OAK_PLANKS, "side_shelf", "cutout"))
                     .tag(BlockTags.MINEABLE_WITH_AXE)
                     .recipe((c, p) -> ShapedRecipeBuilder
                             .shaped(RecipeCategory.MISC, c.get(), 2)
@@ -124,7 +124,7 @@ public class TradeworksBlocks {
 
     private static BlockEntry<SideShelfBlock> createSideShelf(String prefix, BlockEntry<? extends Block> sb) {
         return REGISTRATE.block(prefix + "_side_shelf", p -> new SideShelfBlock(p, prefix))
-                .transform(TWBuilderTransformers.sideShelf(prefix, sb, "side_shelf", "cutout"))
+                .transform(TradeworksBuilderTransformers.sideShelf(prefix, sb, "side_shelf", "cutout"))
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get(), 2)
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
@@ -135,7 +135,7 @@ public class TradeworksBlocks {
     public static final DyedBlockList<TableClothBlock> INVERTED_TABLE_CLOTHS = new DyedBlockList<>(colour -> {
         String colourName = colour.getSerializedName();
         return REGISTRATE.block(colourName + "_inverted_table_cloth", p -> new TableClothBlockImpl(p, colour))
-                .transform(TWBuilderTransformers.tableCloth(colourName, () -> Blocks.BLACK_CARPET, true, "inverted_table_cloth"))
+                .transform(TradeworksBuilderTransformers.tableCloth(colourName, () -> Blocks.BLACK_CARPET, true, "inverted_table_cloth"))
                 .properties(p -> p.mapColor(colour))
                 .tag(BlockTags.MINEABLE_WITH_AXE)
                 .recipe((c, p) -> {

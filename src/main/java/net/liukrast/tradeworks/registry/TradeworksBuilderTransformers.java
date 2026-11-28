@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import org.jetbrains.annotations.ApiStatus;
 
-public class TWBuilderTransformers {
+public class TradeworksBuilderTransformers {
 
     @ApiStatus.Internal
     public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> shelf(String name, NonNullSupplier<? extends Block> initialProps) {
