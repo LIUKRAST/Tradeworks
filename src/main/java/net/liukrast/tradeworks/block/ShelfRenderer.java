@@ -74,7 +74,9 @@ public class ShelfRenderer extends SmartBlockEntityRenderer<TableClothBlockEntit
                     TransformStack.of(ms)
                             .rotate(-rotationInRadians + Mth.PI, Direction.UP);
 
-                ms.scale(0.75f, 0.75f, 0.75f);
+                // Same sizes as Create's depot, which the shelves used before 1.0.6 (#9)
+                float scale = blockItem ? .755f : .5f;
+                ms.scale(scale, scale, scale);
 
                 this.itemRenderer.
                         renderStatic(entry, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ms, buffer, blockEntity.getLevel(), i+j);
@@ -86,7 +88,7 @@ public class ShelfRenderer extends SmartBlockEntityRenderer<TableClothBlockEntit
                 ItemStack entry = stacks.get(i);
                 ms.pushPose();
                 ms.translate(12/16f, 3.8 / 16f, 11/16f);
-                ms.translate(-(i%2)/2f, (i>>1)/2f, i == 3 ? 2.2/16f : 0);
+                ms.translate(-(i%2)/2f, (i>>1)/2f, 0);
 
                 BakedModel bakedModel = Minecraft.getInstance()
                         .getItemRenderer()
@@ -96,7 +98,9 @@ public class ShelfRenderer extends SmartBlockEntityRenderer<TableClothBlockEntit
                     TransformStack.of(ms)
                             .rotate(-rotationInRadians + Mth.PI, Direction.UP);
 
-                ms.scale(0.75f, 0.75f, 0.75f);
+                // Same sizes as Create's depot, which the shelves used before 1.0.6 (#9)
+                float scale = blockItem ? .755f : .5f;
+                ms.scale(scale, scale, scale);
 
                 this.itemRenderer.
                         renderStatic(entry, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ms, buffer, blockEntity.getLevel(), i+j);
