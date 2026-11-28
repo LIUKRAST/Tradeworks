@@ -1,0 +1,6 @@
+// 1.21.1	2026-11-28T21:04:26.048034	Tags for minecraft:block mod id tradeworks
+4d89524be3a3bd0ea49a9bbef999ca7fc513a065 data/create/tags/block/table_cloths.json
+745d3377f9417d678371d11cfa986134a027eafd data/minecraft/tags/block/combination_step_sound_blocks.json
+a2a3d99ec55fc531bed5d87650f9bd011e4efed2 data/minecraft/tags/block/inside_step_sound_blocks.json
+cd2fc32e6049108017e362c3f65bf6d1c0e7b887 data/minecraft/tags/block/mineable/axe.json
+7c2c7bfd34dd75c1077d41c0459fbe9d54464670 data/minecraft/tags/block/mineable/pickaxe.json

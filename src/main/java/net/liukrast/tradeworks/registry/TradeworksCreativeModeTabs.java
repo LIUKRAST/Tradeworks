@@ -12,13 +12,13 @@ import org.jetbrains.annotations.ApiStatus;
 
 public class TradeworksCreativeModeTabs {
     private static final DeferredRegister<CreativeModeTab> REGISTER =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Tradeworks.MOD_ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Tradeworks.CONSTANTS.getModId());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BASE_CREATIVE_TAB = REGISTER.register("base",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.tradeworks"))
                     .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-                    .icon(TradeworksBlocks.SHELVES.getFirst()::asStack)
+                    .icon(() -> TradeworksBlocks.SHELVES.getFirst().toStack())
                     .displayItems((pars, out) -> {
                         TradeworksBlocks.INVERTED_TABLE_CLOTHS.forEach(out::accept);
                         TradeworksBlocks.SHELVES.forEach(out::accept);

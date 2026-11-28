@@ -2,41 +2,55 @@ package net.liukrast.tradeworks.registry;
 
 import com.simibubi.create.content.logistics.tableCloth.TableClothBlockEntity;
 import com.simibubi.create.content.logistics.tableCloth.TableClothRenderer;
-import com.simibubi.create.foundation.data.CreateRegistrate;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import com.tterrag.registrate.util.entry.BlockEntry;
 import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.block.ShelfRenderer;
 import net.liukrast.tradeworks.block.SideShelfBlockEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 public class TradeworksBlockEntityTypes {
-    private static final CreateRegistrate REGISTRATE = Tradeworks.REGISTRATE;
+    private TradeworksBlockEntityTypes() {}
 
-    public static final BlockEntityEntry<TableClothBlockEntity> TABLE_CLOTH =
-            REGISTRATE.blockEntity("table_cloth", TableClothBlockEntity::new)
-                    .validBlocks(TradeworksBlocks.INVERTED_TABLE_CLOTHS.toArray())
-                    .renderer(() -> TableClothRenderer::new)
-                    .register();
+    private static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Tradeworks.CONSTANTS.getModId());
 
-    public static final BlockEntityEntry<SideShelfBlockEntity> SHELF =
-            REGISTRATE.blockEntity("shelf", SideShelfBlockEntity::new)
-                    .validBlocks(toArray(TradeworksBlocks.SHELVES))
-                    .validBlocks(toArray(TradeworksBlocks.METAL_SHELVES))
-                    .validBlocks(toArray(TradeworksBlocks.SIDE_SHELVES))
-                    .validBlocks(TradeworksBlocks.ANDESITE_SHELF, TradeworksBlocks.ANDESITE_METAL_SHELF, TradeworksBlocks.ANDESITE_SIDE_SHELF)
-                    .validBlocks(TradeworksBlocks.BRASS_SHELF, TradeworksBlocks.BRASS_METAL_SHELF, TradeworksBlocks.BRASS_SIDE_SHELF)
-                    .validBlocks(TradeworksBlocks.COPPER_SHELF, TradeworksBlocks.COPPER_METAL_SHELF, TradeworksBlocks.COPPER_SIDE_SHELF)
-                    .renderer(() -> ShelfRenderer::new)
-                    .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TableClothBlockEntity>> TABLE_CLOTH = register("table_cloth",
+            TableClothBlockEntity::new, () -> blocks(TradeworksBlocks.INVERTED_TABLE_CLOTHS));
 
-    @SuppressWarnings("unchecked")
-    private static <T extends Block> BlockEntry<T>[] toArray(List<BlockEntry<T>> list) {
-        return list.toArray((BlockEntry<T>[]) new BlockEntry[0]);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SideShelfBlockEntity>> SHELF = register("shelf",
+            SideShelfBlockEntity::new, () -> TradeworksBlocks.allShelves().map(DeferredBlock::get).toArray(Block[]::new));
+
+    private interface Factory<T extends TableClothBlockEntity> {
+        T create(BlockEntityType<?> type, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state);
     }
 
+    private static <T extends TableClothBlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String name, Factory<T> factory, Supplier<Block[]> blocks) {
+        return REGISTER.register(name, holder -> {
+            @SuppressWarnings("unchecked")
+            BlockEntityType<T>[] type = new BlockEntityType[1];
+            type[0] = BlockEntityType.Builder.of((pos, state) -> factory.create(type[0], pos, state), blocks.get()).build(null);
+            return type[0];
+        });
+    }
 
-    public static void register() {}
+    private static Block[] blocks(List<? extends DeferredBlock<? extends Block>> list) {
+        return list.stream().map(DeferredBlock::get).toArray(Block[]::new);
+    }
+
+    public static void register(IEventBus eventBus) {
+        REGISTER.register(eventBus);
+    }
+
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(TABLE_CLOTH.get(), TableClothRenderer::new);
+        event.registerBlockEntityRenderer(SHELF.get(), ShelfRenderer::new);
+    }
 }
