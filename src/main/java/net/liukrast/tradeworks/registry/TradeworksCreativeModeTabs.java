@@ -1,6 +1,6 @@
 package net.liukrast.tradeworks.registry;
 
-import net.liukrast.tradeworks.TradeworksConstants;
+import net.liukrast.tradeworks.Tradeworks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -12,7 +12,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 public class TradeworksCreativeModeTabs {
     private static final DeferredRegister<CreativeModeTab> REGISTER =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TradeworksConstants.MOD_ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Tradeworks.MOD_ID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BASE_CREATIVE_TAB = REGISTER.register("base",
             () -> CreativeModeTab.builder()

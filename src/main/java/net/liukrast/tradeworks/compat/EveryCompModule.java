@@ -3,7 +3,7 @@ package net.liukrast.tradeworks.compat;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.content.logistics.tableCloth.TableClothBlockItem;
 import net.liukrast.compat.Compat;
-import net.liukrast.tradeworks.TradeworksConstants;
+import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.block.MetalShelfBlock;
 import net.liukrast.tradeworks.block.ShelfBlock;
 import net.liukrast.tradeworks.block.SideShelfBlock;
@@ -29,7 +29,7 @@ public class EveryCompModule extends SimpleModule {
 
     @SuppressWarnings("removal")
     public EveryCompModule() {
-        super(TradeworksConstants.MOD_ID, "tw", TradeworksConstants.MOD_ID);
+        super(Tradeworks.MOD_ID, "tw", Tradeworks.MOD_ID);
         EveryCompatAPI.registerModule(this);
 
 
@@ -42,7 +42,7 @@ public class EveryCompModule extends SimpleModule {
                 .setTabKey(modRes("base"))
                 .copyParentDrop()
                 .requiresChildren(PLANKS)
-                .addRecipe(TradeworksConstants.id("crafting/logistics/oak_shelf"))
+                .addRecipe(Tradeworks.CONSTANTS.id("crafting/logistics/oak_shelf"))
                 .addCustomItem((a, b, c) -> new TableClothBlockItem(b, c))
                 .addTag(BlockTags.INSIDE_STEP_SOUND_BLOCKS, Registries.BLOCK)
                 .addTag(AllTags.AllBlockTags.TABLE_CLOTHS.tag, Registries.BLOCK)
@@ -59,7 +59,7 @@ public class EveryCompModule extends SimpleModule {
                 .setTabKey(modRes("base"))
                 .copyParentDrop()
                 .requiresChildren(SLAB)
-                .addRecipe(TradeworksConstants.id("crafting/logistics/oak_metal_shelf"))
+                .addRecipe(Tradeworks.CONSTANTS.id("crafting/logistics/oak_metal_shelf"))
                 .addCustomItem((a, b, c) -> new TableClothBlockItem(b, c))
                 .addTag(BlockTags.INSIDE_STEP_SOUND_BLOCKS, Registries.BLOCK)
                 .addTag(AllTags.AllBlockTags.TABLE_CLOTHS.tag, Registries.BLOCK)
@@ -80,7 +80,7 @@ public class EveryCompModule extends SimpleModule {
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(modRes("base"))
                 .copyParentDrop()
-                .addRecipe(TradeworksConstants.id("crafting/logistics/oak_side_shelf"))
+                .addRecipe(Tradeworks.CONSTANTS.id("crafting/logistics/oak_side_shelf"))
                 .addCustomItem((a, b, c) -> new TableClothBlockItem(b, c))
                 .build();
 

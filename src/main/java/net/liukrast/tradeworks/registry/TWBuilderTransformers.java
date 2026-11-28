@@ -12,7 +12,7 @@ import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
-import net.liukrast.tradeworks.TradeworksConstants;
+import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.block.ShelfBlock;
 import net.liukrast.tradeworks.block.SideShelfBlock;
 import net.minecraft.client.renderer.RenderType;
@@ -84,7 +84,7 @@ public class TWBuilderTransformers {
                     .recipe((c, p) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, c.get())
                     .requires(c.get())
                     .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                    .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName() + "_clear")))
+                    .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName() + "_clear")))
                     .build();
         };
     }
@@ -114,7 +114,7 @@ public class TWBuilderTransformers {
                     .recipe((c, p) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, c.get())
                             .requires(c.get())
                             .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName() + "_clear")))
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName() + "_clear")))
                     .build();
         };
     }

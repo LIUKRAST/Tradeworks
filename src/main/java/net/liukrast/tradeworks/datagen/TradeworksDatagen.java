@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.simibubi.create.foundation.utility.FilesHelper;
 import com.simibubi.create.infrastructure.data.TagLangGenerator;
 import com.tterrag.registrate.providers.ProviderType;
-import net.liukrast.tradeworks.TradeworksConstants;
+import net.liukrast.tradeworks.Tradeworks;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.Map;
@@ -13,12 +13,12 @@ import java.util.function.BiConsumer;
 
 public class TradeworksDatagen {
     public static void gatherDataHighPriority(GatherDataEvent event) {
-        if (event.getMods().contains(TradeworksConstants.MOD_ID))
+        if (event.getMods().contains(Tradeworks.MOD_ID))
             addExtraRegistrateData();
     }
 
     private static void addExtraRegistrateData() {
-        TradeworksConstants.registrate().addDataGenerator(ProviderType.LANG, provider -> {
+        Tradeworks.REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {
             BiConsumer<String, String> langConsumer = provider::add;
             provideDefaultLang("interface", langConsumer);
             provideDefaultLang("tooltips", langConsumer);

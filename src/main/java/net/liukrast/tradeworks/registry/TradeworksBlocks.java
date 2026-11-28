@@ -7,7 +7,7 @@ import com.simibubi.create.foundation.block.DyedBlockList;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.providers.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import net.liukrast.tradeworks.TradeworksConstants;
+import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.block.MetalShelfBlock;
 import net.liukrast.tradeworks.block.ShelfBlock;
 import net.liukrast.tradeworks.block.SideShelfBlock;
@@ -29,7 +29,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class TradeworksBlocks {
-    private static final CreateRegistrate REGISTRATE = TradeworksConstants.registrate();
+    private static final CreateRegistrate REGISTRATE = Tradeworks.REGISTRATE;
 
     // Avoid using custom wood types. We have wood-good compatibility for that!!
     private static final WoodType[] WOOD_TYPES = {
@@ -50,7 +50,7 @@ public class TradeworksBlocks {
                             .define('A', BuiltInRegistries.ITEM.get(ResourceLocation.parse(type.name() + "_slab")))
                             .define('B', AllItems.ANDESITE_ALLOY)
                             .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName())))
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName())))
                     .register()
             ).toList();
 
@@ -64,7 +64,7 @@ public class TradeworksBlocks {
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get())
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                        .save(p, TradeworksConstants.id("stone_cutting/logistics/" + c.getName())))
+                        .save(p, Tradeworks.CONSTANTS.id("stone_cutting/logistics/" + c.getName())))
                 .register();
     }
 
@@ -81,7 +81,7 @@ public class TradeworksBlocks {
                             .define('B', BuiltInRegistries.ITEM.get(ResourceLocation.parse(type.name() + "_slab")))
                             .define('C', AllItems.ANDESITE_ALLOY)
                             .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName()))
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName()))
                     )
                     .register()
             ).toList();
@@ -96,7 +96,7 @@ public class TradeworksBlocks {
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get())
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                        .save(p, TradeworksConstants.id("stone_cutting/logistics/" + c.getName())))
+                        .save(p, Tradeworks.CONSTANTS.id("stone_cutting/logistics/" + c.getName())))
                 .register();
     }
 
@@ -113,7 +113,7 @@ public class TradeworksBlocks {
                             .define('B', BuiltInRegistries.ITEM.get(ResourceLocation.parse(type.name() + "_stairs")))
                             .define('C', AllItems.ANDESITE_ALLOY)
                             .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName()))
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName()))
                     )
                     .register()
             ).toList();
@@ -128,7 +128,7 @@ public class TradeworksBlocks {
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .recipe((c, p) -> SingleItemRecipeBuilder.stonecutting(Ingredient.of(sb), RecipeCategory.MISC, c.get(), 2)
                         .unlockedBy("has_" + c.getName(), RegistrateRecipeProvider.has(c.get()))
-                        .save(p, TradeworksConstants.id("stone_cutting/logistics/" + c.getName())))
+                        .save(p, Tradeworks.CONSTANTS.id("stone_cutting/logistics/" + c.getName())))
                 .register();
     }
 
@@ -146,14 +146,14 @@ public class TradeworksBlocks {
                             c.get()
                     )
                             .unlockedBy("has_wool", RegistrateRecipeProvider.has(ItemTags.WOOL))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + c.getName()));
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + c.getName()));
                     SingleItemRecipeBuilder.stonecutting(
                                     Ingredient.of(c.get()),
                                     RecipeCategory.BUILDING_BLOCKS,
                                     opp
                             )
                             .unlockedBy("has_wool", RegistrateRecipeProvider.has(ItemTags.WOOL))
-                            .save(p, TradeworksConstants.id("crafting/logistics/" + opp.getId().getPath()));
+                            .save(p, Tradeworks.CONSTANTS.id("crafting/logistics/" + opp.getId().getPath()));
                 })
                 .register();
     });
