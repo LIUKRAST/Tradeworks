@@ -70,9 +70,12 @@ public class ShelfRenderer extends SmartBlockEntityRenderer<TableClothBlockEntit
                         .getItemRenderer()
                         .getModel(entry, null, null, 0);
                 boolean blockItem = bakedModel.isGui3d();
-                if (!blockItem)
+                if (!blockItem) {
+                    Vec3 diff = Vec3.atCenterOf(blockEntity.getBlockPos()).subtract(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
                     TransformStack.of(ms)
-                            .rotate(-rotationInRadians + Mth.PI, Direction.UP);
+                            .rotate(-rotationInRadians + Mth.PI, Direction.UP)
+                            .rotate((float) (Mth.atan2(diff.x, diff.z) + Math.PI), Direction.UP);
+                }
 
                 // Same sizes as Create's depot, which the shelves used before 1.0.6 (#9)
                 float scale = blockItem ? .755f : .5f;
@@ -94,9 +97,6 @@ public class ShelfRenderer extends SmartBlockEntityRenderer<TableClothBlockEntit
                         .getItemRenderer()
                         .getModel(entry, null, null, 0);
                 boolean blockItem = bakedModel.isGui3d();
-                if (!blockItem)
-                    TransformStack.of(ms)
-                            .rotate(-rotationInRadians + Mth.PI, Direction.UP);
 
                 // Same sizes as Create's depot, which the shelves used before 1.0.6 (#9)
                 float scale = blockItem ? .755f : .5f;
