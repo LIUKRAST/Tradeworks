@@ -127,17 +127,17 @@ public class SideShelfBlock extends TableClothBlock implements TableClothPlaceme
             if (directions.isEmpty())
                 return PlacementOffset.fail();
             else
-                return PlacementOffset.success(pos.relative(directions.getFirst()), s -> s.setValue(HORIZONTAL_FACING, facing));
+                return PlacementOffset.success(pos.relative(directions.get(0)), s -> s.setValue(HORIZONTAL_FACING, facing));
         }
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(HORIZONTAL_FACING, rotation.rotate(state.getValue(HORIZONTAL_FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(HORIZONTAL_FACING)));
     }
 

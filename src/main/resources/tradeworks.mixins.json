@@ -2,7 +2,8 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.liukrast.tradeworks.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "tradeworks.refmap.json",
   "mixins": [
 	"TableClothBlockMixin",
 	"TableClothBlockMixin$PlacementHelperMixin",

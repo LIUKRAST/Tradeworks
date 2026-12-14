@@ -8,8 +8,8 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.data.event.GatherDataEvent;
 
 import java.util.List;
 import java.util.Set;
@@ -31,8 +31,8 @@ public class TradeworksDatagen {
         var blockTags = new TradeworksBlockTagsProvider(output, lookup, helper);
         generator.addProvider(event.includeServer(), blockTags);
         generator.addProvider(event.includeServer(), new TradeworksItemTagsProvider(output, lookup, blockTags.contentsGetter(), helper));
-        generator.addProvider(event.includeServer(), new TradeworksRecipeProvider(output, lookup));
+        generator.addProvider(event.includeServer(), new TradeworksRecipeProvider(output));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(TradeworksBlockLootSubProvider::new, LootContextParamSets.BLOCK)), lookup));
+                List.of(new LootTableProvider.SubProviderEntry(TradeworksBlockLootSubProvider::new, LootContextParamSets.BLOCK))));
     }
 }

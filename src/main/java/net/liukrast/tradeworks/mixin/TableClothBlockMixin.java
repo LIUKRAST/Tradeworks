@@ -19,10 +19,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(TableClothBlock.class)
+@Mixin(value = TableClothBlock.class, remap = false)
 public class TableClothBlockMixin {
-    @ModifyExpressionValue(method = "useItemOn", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/logistics/tableCloth/TableClothBlock;placementHelperId:I", opcode = Opcodes.GETSTATIC))
-    private int useItemOn(int original) {
+    @ModifyExpressionValue(method = "use", at = @At(value = "FIELD", target = "Lcom/simibubi/create/content/logistics/tableCloth/TableClothBlock;placementHelperId:I", opcode = Opcodes.GETSTATIC, remap = false), remap = true)
+    private int use(int original) {
         if(this instanceof TableClothPlacement tcp) return tcp.getPlacementId();
         return original;
     }
@@ -31,7 +31,7 @@ public class TableClothBlockMixin {
             method = "lambda$setPlacedBy$0",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/core/Direction;getOpposite()Lnet/minecraft/core/Direction;", shift = At.Shift.AFTER
+                    target = "Lnet/minecraft/core/Direction;getOpposite()Lnet/minecraft/core/Direction;", shift = At.Shift.AFTER, remap = true
             )
     )
     private static void lambda$setPlacedBy$0(AutoRequestData requestData, Player player, TableClothBlockEntity dcbe, CallbackInfo ci) {
@@ -40,7 +40,7 @@ public class TableClothBlockMixin {
     }
 
     @SuppressWarnings("unused")
-    @Mixin(targets = "com.simibubi.create.content.logistics.tableCloth.TableClothBlock$PlacementHelper")
+    @Mixin(targets = "com.simibubi.create.content.logistics.tableCloth.TableClothBlock$PlacementHelper", remap = false)
     public static class PlacementHelperMixin {
         @ModifyReturnValue(
                 method = "lambda$getItemPredicate$0",

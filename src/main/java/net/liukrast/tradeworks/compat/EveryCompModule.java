@@ -34,7 +34,7 @@ public class EveryCompModule extends SimpleModule {
 
 
         shelves = SimpleEntrySet.builder(WoodType.class, "shelf",
-                TradeworksBlocks.SHELVES.getFirst(), () -> VanillaWoodTypes.OAK,
+                TradeworksBlocks.SHELVES.get(0), () -> VanillaWoodTypes.OAK,
                 w -> new ShelfBlock(Utils.copyPropertySafe(w.planks), w.id.getPath())
         )
                 .addTexture(modRes("block/shelf/oak"), PaletteStrategies.PLANKS_STANDARD)
@@ -51,7 +51,7 @@ public class EveryCompModule extends SimpleModule {
                 .build();
 
         metal_shelves = SimpleEntrySet.builder(WoodType.class, "metal_shelf",
-                        TradeworksBlocks.METAL_SHELVES.getFirst(), () -> VanillaWoodTypes.OAK,
+                        TradeworksBlocks.METAL_SHELVES.get(0), () -> VanillaWoodTypes.OAK,
                         w -> new MetalShelfBlock(Utils.copyPropertySafe(w.planks), w.id.getPath())
                 )
                 .addTexture(modRes("block/shelf/oak"), PaletteStrategies.PLANKS_STANDARD)
@@ -68,7 +68,7 @@ public class EveryCompModule extends SimpleModule {
                 .build();
 
         side_shelves = SimpleEntrySet.builder(WoodType.class, "side_shelf",
-                        TradeworksBlocks.SIDE_SHELVES.getFirst(), () -> VanillaWoodTypes.OAK,
+                        TradeworksBlocks.SIDE_SHELVES.get(0), () -> VanillaWoodTypes.OAK,
                         w -> new SideShelfBlock(Utils.copyPropertySafe(w.planks), w.id.getPath())
                 )
                 .requiresChildren(STAIRS)

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(targets = "com.simibubi.create.content.logistics.tableCloth.TableClothFilterSlot")
+@Mixin(targets = "com.simibubi.create.content.logistics.tableCloth.TableClothFilterSlot", remap = false)
 public class TableClothFilterSlotMixin {
 
     @Unique

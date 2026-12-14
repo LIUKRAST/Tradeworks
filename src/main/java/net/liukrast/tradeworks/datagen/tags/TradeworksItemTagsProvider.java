@@ -7,8 +7,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
@@ -23,7 +23,7 @@ public class TradeworksItemTagsProvider extends ItemTagsProvider {
         var tableCloths = tag(AllTags.AllItemTags.TABLE_CLOTHS.tag);
         TradeworksBlocks.all().forEach(block -> tableCloths.add(block.get().asItem()));
         var dyed = tag(AllTags.AllItemTags.DYED_TABLE_CLOTHS.tag);
-        for (DeferredBlock<? extends Block> cloth : TradeworksBlocks.INVERTED_TABLE_CLOTHS)
+        for (RegistryObject<? extends Block> cloth : TradeworksBlocks.INVERTED_TABLE_CLOTHS)
             dyed.add(cloth.get().asItem());
     }
 }

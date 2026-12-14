@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.utility.FilesHelper;
 import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.registry.TradeworksBlocks;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.minecraftforge.common.data.LanguageProvider;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;

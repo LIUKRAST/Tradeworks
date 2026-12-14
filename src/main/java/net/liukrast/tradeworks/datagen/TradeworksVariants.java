@@ -3,7 +3,7 @@ package net.liukrast.tradeworks.datagen;
 import net.liukrast.tradeworks.registry.TradeworksBlocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ final class TradeworksVariants {
      * @param wood     the wood type, or {@code null} for casing variants
      * @param casing   the casing the variant is cut from, or {@code null} for wood variants
      */
-    record Shelf(DeferredBlock<? extends Block> block, Kind kind, String name, WoodType wood, Supplier<? extends Block> casing) {
+    record Shelf(RegistryObject<? extends Block> block, Kind kind, String name, WoodType wood, Supplier<? extends Block> casing) {
         String path() {
             return switch (kind) {
                 case SHELF -> "shelf";
@@ -48,7 +48,7 @@ final class TradeworksVariants {
         return list;
     }
 
-    private static void add(List<Shelf> list, Kind kind, List<? extends DeferredBlock<? extends Block>> wood, List<? extends DeferredBlock<? extends Block>> casings) {
+    private static void add(List<Shelf> list, Kind kind, List<? extends RegistryObject<? extends Block>> wood, List<? extends RegistryObject<? extends Block>> casings) {
         for (int i = 0; i < wood.size(); i++) {
             WoodType type = TradeworksBlocks.WOOD_TYPES.get(i);
             list.add(new Shelf(wood.get(i), kind, type.name(), type, null));

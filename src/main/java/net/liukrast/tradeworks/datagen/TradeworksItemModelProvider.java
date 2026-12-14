@@ -4,9 +4,9 @@ import com.simibubi.create.Create;
 import net.liukrast.tradeworks.Tradeworks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.DyeColor;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraftforge.client.model.generators.ItemModelProvider;
+import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.common.data.ExistingFileHelper;
 
 public class TradeworksItemModelProvider extends ItemModelProvider {
     public TradeworksItemModelProvider(PackOutput output, ExistingFileHelper helper) {

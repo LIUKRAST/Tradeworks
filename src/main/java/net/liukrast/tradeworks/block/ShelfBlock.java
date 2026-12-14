@@ -126,7 +126,7 @@ public class ShelfBlock extends TableClothBlockImpl implements TableClothPlaceme
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if(direction.getAxis().isVertical()) {
             var state1 = level.getBlockState(pos.above());
             boolean isTop = !state1.is(this) || state1.getValue(HORIZONTAL_AXIS) != state.getValue(HORIZONTAL_AXIS);
@@ -165,15 +165,15 @@ public class ShelfBlock extends TableClothBlockImpl implements TableClothPlaceme
             if (directions.isEmpty())
                 return PlacementOffset.fail();
             else {
-                var state1 = world.getBlockState(pos.relative(directions.getFirst()).above());
+                var state1 = world.getBlockState(pos.relative(directions.get(0)).above());
                 boolean isTop = !state1.is(state.getBlock()) || state1.getValue(HORIZONTAL_AXIS) != axis;
-                return PlacementOffset.success(pos.relative(directions.getFirst()), s -> s.setValue(HORIZONTAL_AXIS, axis).setValue(TOP, isTop));
+                return PlacementOffset.success(pos.relative(directions.get(0)), s -> s.setValue(HORIZONTAL_AXIS, axis).setValue(TOP, isTop));
             }
         }
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return switch (rotation) {
             case COUNTERCLOCKWISE_90, CLOCKWISE_90 -> switch (state.getValue(HORIZONTAL_AXIS)) {
                 case X -> state.setValue(HORIZONTAL_AXIS, Direction.Axis.Z);

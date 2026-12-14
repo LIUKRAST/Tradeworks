@@ -11,9 +11,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Arrays;
 import java.util.List;
@@ -24,7 +25,7 @@ import java.util.stream.Stream;
 public class TradeworksBlocks {
     private TradeworksBlocks() {}
 
-    private static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(Tradeworks.CONSTANTS.getModId());
+    private static final DeferredRegister<Block> REGISTER = DeferredRegister.create(ForgeRegistries.BLOCKS, Tradeworks.CONSTANTS.getModId());
 
     // Avoid using custom wood types. We have wood-good compatibility for that!!
     public static final List<WoodType> WOOD_TYPES = List.of(
@@ -42,54 +43,54 @@ public class TradeworksBlocks {
 
     public record Casing(String name, Supplier<? extends Block> block) {}
 
-    public static final List<DeferredBlock<ShelfBlock>> SHELVES = wood("shelf", (p, type) -> new ShelfBlock(p, type), p -> p);
+    public static final List<RegistryObject<ShelfBlock>> SHELVES = wood("shelf", (p, type) -> new ShelfBlock(p, type), p -> p);
 
-    public static final DeferredBlock<ShelfBlock> ANDESITE_SHELF = casing(0, "shelf", ShelfBlock::new, p -> p);
-    public static final DeferredBlock<ShelfBlock> BRASS_SHELF = casing(1, "shelf", ShelfBlock::new, p -> p);
-    public static final DeferredBlock<ShelfBlock> COPPER_SHELF = casing(2, "shelf", ShelfBlock::new, p -> p);
+    public static final RegistryObject<ShelfBlock> ANDESITE_SHELF = casing(0, "shelf", ShelfBlock::new, p -> p);
+    public static final RegistryObject<ShelfBlock> BRASS_SHELF = casing(1, "shelf", ShelfBlock::new, p -> p);
+    public static final RegistryObject<ShelfBlock> COPPER_SHELF = casing(2, "shelf", ShelfBlock::new, p -> p);
 
-    public static final List<DeferredBlock<MetalShelfBlock>> METAL_SHELVES = wood("metal_shelf", (p, type) -> new MetalShelfBlock(p, type),
+    public static final List<RegistryObject<MetalShelfBlock>> METAL_SHELVES = wood("metal_shelf", (p, type) -> new MetalShelfBlock(p, type),
             p -> p.noOcclusion().isSuffocating((blockState, blockGetter, blockPos) -> false).isViewBlocking((blockState, blockGetter, blockPos) -> false));
 
-    public static final DeferredBlock<MetalShelfBlock> ANDESITE_METAL_SHELF = casing(0, "metal_shelf", MetalShelfBlock::new, p -> p);
-    public static final DeferredBlock<MetalShelfBlock> BRASS_METAL_SHELF = casing(1, "metal_shelf", MetalShelfBlock::new, p -> p);
-    public static final DeferredBlock<MetalShelfBlock> COPPER_METAL_SHELF = casing(2, "metal_shelf", MetalShelfBlock::new, p -> p);
+    public static final RegistryObject<MetalShelfBlock> ANDESITE_METAL_SHELF = casing(0, "metal_shelf", MetalShelfBlock::new, p -> p);
+    public static final RegistryObject<MetalShelfBlock> BRASS_METAL_SHELF = casing(1, "metal_shelf", MetalShelfBlock::new, p -> p);
+    public static final RegistryObject<MetalShelfBlock> COPPER_METAL_SHELF = casing(2, "metal_shelf", MetalShelfBlock::new, p -> p);
 
-    public static final List<DeferredBlock<SideShelfBlock>> SIDE_SHELVES = wood("side_shelf", (p, type) -> new SideShelfBlock(p, type), p -> p);
+    public static final List<RegistryObject<SideShelfBlock>> SIDE_SHELVES = wood("side_shelf", (p, type) -> new SideShelfBlock(p, type), p -> p);
 
-    public static final DeferredBlock<SideShelfBlock> ANDESITE_SIDE_SHELF = casing(0, "side_shelf", SideShelfBlock::new, p -> p);
-    public static final DeferredBlock<SideShelfBlock> BRASS_SIDE_SHELF = casing(1, "side_shelf", SideShelfBlock::new, p -> p);
-    public static final DeferredBlock<SideShelfBlock> COPPER_SIDE_SHELF = casing(2, "side_shelf", SideShelfBlock::new, p -> p);
+    public static final RegistryObject<SideShelfBlock> ANDESITE_SIDE_SHELF = casing(0, "side_shelf", SideShelfBlock::new, p -> p);
+    public static final RegistryObject<SideShelfBlock> BRASS_SIDE_SHELF = casing(1, "side_shelf", SideShelfBlock::new, p -> p);
+    public static final RegistryObject<SideShelfBlock> COPPER_SIDE_SHELF = casing(2, "side_shelf", SideShelfBlock::new, p -> p);
 
     /**
      * One per dye colour, in {@link DyeColor} order
      */
-    public static final List<DeferredBlock<TableClothBlockImpl>> INVERTED_TABLE_CLOTHS = Arrays.stream(DyeColor.values())
-            .map(colour -> REGISTER.register(colour.getSerializedName() + "_inverted_table_cloth",
-                    () -> new TableClothBlockImpl(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CARPET).mapColor(colour), colour)))
+    public static final List<RegistryObject<TableClothBlockImpl>> INVERTED_TABLE_CLOTHS = Arrays.stream(DyeColor.values())
+            .map(colour -> REGISTER.<TableClothBlockImpl>register(colour.getSerializedName() + "_inverted_table_cloth",
+                    () -> new TableClothBlockImpl(BlockBehaviour.Properties.copy(Blocks.BLACK_CARPET).mapColor(colour), colour)))
             .toList();
 
     private interface ShelfFactory<B extends Block> {
         B create(BlockBehaviour.Properties properties, String name);
     }
 
-    private static <B extends Block> List<DeferredBlock<B>> wood(String suffix, ShelfFactory<B> factory, Function<BlockBehaviour.Properties, BlockBehaviour.Properties> properties) {
+    private static <B extends Block> List<RegistryObject<B>> wood(String suffix, ShelfFactory<B> factory, Function<BlockBehaviour.Properties, BlockBehaviour.Properties> properties) {
         return WOOD_TYPES.stream()
                 .map(type -> REGISTER.register(type.name() + "_" + suffix,
-                        () -> factory.create(properties.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)), type.name())))
+                        () -> factory.create(properties.apply(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)), type.name())))
                 .toList();
     }
 
-    private static <B extends Block> DeferredBlock<B> casing(int index, String suffix, ShelfFactory<B> factory, Function<BlockBehaviour.Properties, BlockBehaviour.Properties> properties) {
+    private static <B extends Block> RegistryObject<B> casing(int index, String suffix, ShelfFactory<B> factory, Function<BlockBehaviour.Properties, BlockBehaviour.Properties> properties) {
         Casing casing = CASINGS.get(index);
         return REGISTER.register(casing.name() + "_" + suffix,
-                () -> factory.create(properties.apply(BlockBehaviour.Properties.ofFullCopy(casing.block().get())), casing.name()));
+                () -> factory.create(properties.apply(BlockBehaviour.Properties.copy(casing.block().get())), casing.name()));
     }
 
     /**
      * @return every shelf, metal shelf and side shelf, in registration order
      */
-    public static Stream<DeferredBlock<? extends Block>> allShelves() {
+    public static Stream<RegistryObject<? extends Block>> allShelves() {
         return Stream.of(
                 SHELVES.stream(), Stream.of(ANDESITE_SHELF, BRASS_SHELF, COPPER_SHELF),
                 METAL_SHELVES.stream(), Stream.of(ANDESITE_METAL_SHELF, BRASS_METAL_SHELF, COPPER_METAL_SHELF),
@@ -100,7 +101,7 @@ public class TradeworksBlocks {
     /**
      * @return every block of the mod, in registration order
      */
-    public static Stream<DeferredBlock<? extends Block>> all() {
+    public static Stream<RegistryObject<? extends Block>> all() {
         return Stream.concat(allShelves(), INVERTED_TABLE_CLOTHS.stream());
     }
 

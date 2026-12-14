@@ -3,9 +3,8 @@ package net.liukrast.tradeworks.block;
 import com.simibubi.create.content.logistics.tableCloth.TableClothBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,8 +23,8 @@ public class SideShelfBlockEntity extends TableClothBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         alignFacing(getBlockState());
     }
 
@@ -65,7 +64,7 @@ public class SideShelfBlockEntity extends TableClothBlockEntity {
     }
 
     @Override
-    public ItemInteractionResult use(Player player, BlockHitResult ray) {
+    public InteractionResult use(Player player, BlockHitResult ray) {
         var res = super.use(player, ray);
         checkFacing();
         return res;

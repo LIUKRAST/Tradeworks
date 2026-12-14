@@ -5,11 +5,10 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.Create;
 import net.liukrast.tradeworks.Tradeworks;
 import net.liukrast.tradeworks.registry.TradeworksBlocks;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
@@ -23,15 +22,15 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 public class TradeworksRecipeProvider extends RecipeProvider {
-    public TradeworksRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries);
+    public TradeworksRecipeProvider(PackOutput output) {
+        super(output);
     }
 
     @Override
-    protected void buildRecipes(@NotNull RecipeOutput output) {
+    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> output) {
         for (var shelf : TradeworksVariants.shelves()) {
             Block block = shelf.block().get();
             String id = shelf.block().getId().getPath();
@@ -84,7 +83,7 @@ public class TradeworksRecipeProvider extends RecipeProvider {
         }
     }
 
-    private static void clear(RecipeOutput output, Block block, String id, ResourceLocation recipeId) {
+    private static void clear(Consumer<FinishedRecipe> output, Block block, String id, ResourceLocation recipeId) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, block)
                 .requires(block)
                 .unlockedBy("has_" + id, has(block))
@@ -92,6 +91,6 @@ public class TradeworksRecipeProvider extends RecipeProvider {
     }
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        return BuiltInRegistries.ITEM.get(new ResourceLocation(id));
     }
 }

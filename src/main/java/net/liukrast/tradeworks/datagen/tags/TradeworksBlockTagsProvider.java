@@ -7,9 +7,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.common.data.BlockTagsProvider;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
@@ -35,7 +35,7 @@ public class TradeworksBlockTagsProvider extends BlockTagsProvider {
             (casing ? pickaxe : axe).add(shelf.get());
         });
         var combinationStep = tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS);
-        for (DeferredBlock<? extends Block> cloth : TradeworksBlocks.INVERTED_TABLE_CLOTHS) {
+        for (RegistryObject<? extends Block> cloth : TradeworksBlocks.INVERTED_TABLE_CLOTHS) {
             tableCloths.add(cloth.get());
             combinationStep.add(cloth.get());
             axe.add(cloth.get());

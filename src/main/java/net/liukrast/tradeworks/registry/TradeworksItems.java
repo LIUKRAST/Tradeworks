@@ -4,26 +4,26 @@ import com.simibubi.create.content.logistics.tableCloth.TableClothBlockItem;
 import net.liukrast.tradeworks.Tradeworks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 
 public class TradeworksItems {
     private TradeworksItems() {}
 
-    private static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(Tradeworks.CONSTANTS.getModId());
+    private static final DeferredRegister<Item> REGISTER = DeferredRegister.create(ForgeRegistries.ITEMS, Tradeworks.CONSTANTS.getModId());
 
     /**
      * The block item of every block, in registration order
      */
-    public static final List<DeferredItem<TableClothBlockItem>> BLOCK_ITEMS = TradeworksBlocks.all()
+    public static final List<RegistryObject<TableClothBlockItem>> BLOCK_ITEMS = TradeworksBlocks.all()
             .map(TradeworksItems::blockItem)
             .toList();
 
-    private static DeferredItem<TableClothBlockItem> blockItem(DeferredBlock<? extends Block> block) {
+    private static RegistryObject<TableClothBlockItem> blockItem(RegistryObject<? extends Block> block) {
         return REGISTER.register(block.getId().getPath(), () -> new TableClothBlockItem(block.get(), new Item.Properties()));
     }
 
