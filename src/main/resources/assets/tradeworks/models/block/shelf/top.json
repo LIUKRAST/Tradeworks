@@ -34,9 +34,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, -5, 0]},
 			"faces": {
 				"north": {"uv": [8, 1, 9, 7], "rotation": 90, "texture": "#0"},
-				"east": {"uv": [0.5, 0, 7.5, 1], "texture": "#missing"},
 				"south": {"uv": [8, 1, 9, 7], "rotation": 90, "texture": "#0"},
-				"west": {"uv": [0.5, 0, 7.5, 1], "texture": "#missing"},
 				"up": {"uv": [0, 8, 7, 14], "rotation": 90, "texture": "#0"},
 				"down": {"uv": [0, 8, 7, 14], "rotation": 90, "texture": "#0"}
 			}
